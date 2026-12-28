@@ -1,0 +1,13 @@
+agent-harness-go
+Copyright 2026 Scitrera LLC
+
+This product includes software developed at Scitrera LLC
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+This product uses github.com/scitrera/go-llm.
+Copyright 2026 Scitrera LLC. The module is licensed under the Apache License,
+Version 2.0.
+
+Binary distributions include applicable dependency license texts in the
+third_party_licenses directory.

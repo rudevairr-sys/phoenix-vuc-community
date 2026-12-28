@@ -1,0 +1,41 @@
+test_isolated_mission (test_end_to_end.EndToEnd.test_isolated_mission) ... bootstrap ACTIVATED
+start READY
+next MODEL_REQUEST
+REJECTED: VUC_PLAN_FIRST_REQUIRED
+respond ACCEPTED
+next MODEL_REQUEST
+REJECTED: EXTERNAL_CHANGE_REQUIRES_AUTHORIZATION_REFERENCE
+respond ACCEPTED
+next WAIT_HOST
+host-result READY
+next MODEL_REQUEST
+respond ACCEPTED
+next WAIT_HOST
+host-result READY
+next MODEL_REQUEST
+respond ACCEPTED
+next MODEL_REQUEST
+respond ACCEPTED
+next DONE
+checkpoint CHECKPOINT_CREATED
+bootstrap ACTIVATED
+REJECTED: CHECKPOINT_ARCHIVE_HASH_MISMATCH
+restore RESTORED
+next DONE
+E2E: real runtime, plan gate, delegation, evidence, completion, checkpoint, independent restore PASS
+ok
+test_checkpoint_hash_mismatch (test_runtime_original.RuntimeChecks.test_checkpoint_hash_mismatch) ... ok
+test_duplicate_native_call_id_rejected (test_runtime_original.RuntimeChecks.test_duplicate_native_call_id_rejected) ... ok
+test_later_negative_receipt_revokes_pass (test_runtime_original.RuntimeChecks.test_later_negative_receipt_revokes_pass) ... ok
+test_output_change_invalidates_verification (test_runtime_original.RuntimeChecks.test_output_change_invalidates_verification) ... ok
+test_path_escape_and_symlink_rejected (test_runtime_original.RuntimeChecks.test_path_escape_and_symlink_rejected) ... ok
+test_pending_host_action_reentry_and_receipt_replay (test_runtime_original.RuntimeChecks.test_pending_host_action_reentry_and_receipt_replay) ... ok
+test_premature_completion_rejected (test_runtime_original.RuntimeChecks.test_premature_completion_rejected) ... ok
+test_shell_is_not_admitted (test_runtime_original.RuntimeChecks.test_shell_is_not_admitted) ... ok
+test_terminal_tamper_rejected (test_runtime_original.RuntimeChecks.test_terminal_tamper_rejected) ... ok
+test_uncertain_external_effect_not_repeated (test_runtime_original.RuntimeChecks.test_uncertain_external_effect_not_repeated) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.234s
+
+OK

@@ -1,0 +1,8 @@
+PHOENIX VUC Community 0.1.0
+Copyright 2026 PHOENIX
+
+This Community edition adapts selected PHOENIX VUC 0.6.1 components.
+It contains the original scitrera/agent-harness-go runtime,
+Copyright 2026 Scitrera LLC, distributed under Apache-2.0.
+See third_party/agent-harness-LICENSE.txt, third_party/agent-harness-NOTICE.txt
+and the original runtime archive for applicable dependency notices.
