@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify published file checksums
+        run: sha256sum --check SHA256SUMS
+      - name: Run test suite before packaging
+        run: python3 -m unittest discover -s tests -v
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and test the release ZIP
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          archive="phoenix-vuc-community-${TAG}.zip"
+          prefix="phoenix-vuc-community-${TAG}/"
+          mkdir -p dist
+          git archive --format=zip --prefix="$prefix" --output="dist/$archive" HEAD
+
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          unzip -q "dist/$archive" -d "$temp_dir"
+          cd "$temp_dir/${prefix%/}"
+          sha256sum --check SHA256SUMS
+          python3 -m unittest discover -s tests -v
+          python3 scripts/mission_planner.py --help >/dev/null
+
+          cd "$GITHUB_WORKSPACE/dist"
+          sha256sum "$archive" > "$archive.sha256"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            "dist/phoenix-vuc-community-${TAG}.zip" \
+            "dist/phoenix-vuc-community-${TAG}.zip.sha256" \
+            --title "$TAG" \
+            --generate-notes

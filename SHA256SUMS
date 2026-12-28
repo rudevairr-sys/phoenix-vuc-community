@@ -1,8 +1,11 @@
+ceee5a4daf85707c1a46dfcb5ea882a87d9788ade835edd8bf3ab234d23f3054  ./.github/workflows/ci.yml
+92b5aa92b7640e987afba49d87bf391b801517d8210349123dad8d667d13fbb5  ./.github/workflows/release.yml
 737ce7b30f7793f64fd2fe767eb9ce59e47a906d9859111b7c47e9cc761f2b19  ./LICENSE
 f0658a65719781e46950b7100a4406b144de907d71cb90b78259cb779cb0f05d  ./NOTICE
-7ea1a72984c3c727b25db3992629595ad04c817f887222d8d067b722577fc1ea  ./README.md
+6275430e6ed1dea8152acbe9207a70681ea72378b341709ae26cdc145a5da988  ./README.md
 d760111a937b38e1d038fb8835e7adb9c63b91cf6b54bed5114a6df7f2c0f7eb  ./assets/agent-harness-go-v0.0.2-linux-amd64.zip
-1e2aa27e3e77ea7ab32be1f3132e15593d52503a373ee8eda45bbe6b54dbf53d  ./docs/RELEASE_SCOPE.md
+b8f2e1b47c3c682447dd0dee766e92fd532cf365aade516a86b91fb941a118e8  ./docs/RELEASE_SCOPE.md
+9e16ebf8fdb6dc5167d03da17b9034d15df533d3f4164abc4f0bc0fdfe4dd91c  ./docs/SECURITY.md
 08dd4ee5f37832afddd2a0ed4033debe47595a2c03db856c61151becd67b88a4  ./docs/TEST_REPORT.txt
 2cf4e47db31512c3e0cabad8c72eac02b321dabccd23343e793e7121a1b3b590  ./scripts/deep_agent.py
 d36322958ab52b3122370a86c5a7a25ee477989957d1f45d7bb8bcc709885ec2  ./scripts/evidence_scope.py
